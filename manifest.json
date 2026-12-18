@@ -1,0 +1,30 @@
+{
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "FocusFeed"
+  },
+  "content_scripts": [
+    {
+      "js": [
+        "focus-model.js",
+        "content.js"
+      ],
+      "matches": [
+        "*://*.youtube.com/*",
+        "*://*.instagram.com/*"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "description": "ML-powered feed filter: on-device TF-IDF relevance model with feedback learning keeps YouTube/Instagram on your topics.",
+  "host_permissions": [
+    "*://*.youtube.com/*",
+    "*://*.instagram.com/*"
+  ],
+  "manifest_version": 3,
+  "name": "FocusFeed \u2014 Topic Filter for YouTube & Instagram",
+  "permissions": [
+    "storage"
+  ],
+  "version": "2.0.0"
+}
